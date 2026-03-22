@@ -1,0 +1,19 @@
+substitutions:
+  _REGION: asia-northeast1
+  _SERVICE: top-app-bp
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - '${_SERVICE}'
+      - '--source=.'
+      - '--region=${_REGION}'
+      - '--platform=managed'
+      - '--ingress=internal-and-cloud-load-balancing'
+      - '--allow-unauthenticated'
