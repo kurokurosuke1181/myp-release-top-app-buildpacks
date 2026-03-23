@@ -1,0 +1,11 @@
+ARG APP_IMAGE
+ARG NEW_BASE_IMAGE
+
+FROM ${APP_IMAGE} AS app
+FROM ${NEW_BASE_IMAGE} AS builder
+
+COPY --from=app / /
+
+FROM ${APP_IMAGE}
+
+COPY --from=builder / /
